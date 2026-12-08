@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Guided screw accuracy on postoperative CT · Vladimir Mineev</title>
-  <meta name="description" content="How far four thoracic pedicle screws placed through 3D-printed guides ended up from the plan, measured on postoperative CT.">
+  <meta name="description" content="How far four thoracic pedicle screws placed through 3D-printed guides ended up from the plan: registration of the Blender plan to postoperative CT, deviation at entry and tip, angle, Gertzbein–Robbins grade.">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23d9461c%22/%3E%3Ctext x=%2232%22 y=%2243%22 font-family=%22Helvetica,Arial,sans-serif%22 font-size=%2230%22 font-weight=%22800%22 fill=%22white%22 text-anchor=%22middle%22%3EVM%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="../css/style.css">
@@ -26,9 +26,9 @@
     <h1>Guided screw accuracy on postoperative CT</h1>
     <p class="tagline">How far did screws placed through 3D-printed guides end up from the plan? Measured retrospectively for one patient, four thoracic pedicle screws.</p>
     <dl class="facts">
-      <dt>Data</dt><dd>Blender plan and guide STLs (2022), postoperative CT (1&nbsp;mm slices)</dd>
-      <dt>Stack</dt><dd>Python: pydicom, NumPy, SciPy (KD-tree ICP); Blender for plan export</dd>
-      <dt>Result</dt><dd>Screw tips 2.3&nbsp;mm from plan on average; none more than 1&nbsp;mm toward the canal</dd>
+      <dt>Data</dt><dd>Blender plan (2022), preoperative and postoperative CT (1&nbsp;mm slices)</dd>
+      <dt>Stack</dt><dd>Python: pydicom, NumPy, SciPy, SimpleITK; the plan read directly from the .blend file</dd>
+      <dt>Result</dt><dd>Median deviation 2.6&nbsp;mm at entry, 2.5&nbsp;mm at the tip; 3 of 4 screws Gertzbein–Robbins A–B</dd>
     </dl>
   </div>
 </header>
@@ -36,12 +36,12 @@
 <section aria-labelledby="ctx-h">
   <div class="wrap">
     <h2 id="ctx-h">Clinical context</h2>
-    <p>Patient with metastases at Th3 and Th5 (<a href="patient-specific-3d-printing.html">Case 6 of the 3D printing series</a>). One drill guide per level, decompression, four pedicle screws placed through the guides. At the time nobody measured how close the screws came to the plan. The plan and the postoperative CT were both still on disk, so the question could be answered afterwards.</p>
+    <p>Patient with metastases at T3 and T5 (<a href="patient-specific-3d-printing.html">Case 6 of the 3D printing series</a>). One drill guide per level, decompression, four pedicle screws placed through the guides. At the time nobody measured how close the screws came to the plan. The plan and both CT scans were still on disk, so the question could be answered afterwards.</p>
     <div class="figs">
       <figure>
         <img src="../img/projects/3d-case6-plan-threequarter.jpg" width="1000" height="1000" loading="lazy"
              alt="Blender render, three-quarter view: two orange drill guides on the thoracic spine, blue planned trajectories running horizontally into the pedicles">
-        <figcaption>The plan: guides for Th3 and Th5, trajectories in blue.</figcaption>
+        <figcaption>The plan: guides for T3 and T5, trajectories in blue.</figcaption>
       </figure>
       <figure>
         <img src="../img/projects/3d-case6-postop-ct.jpg" width="900" height="900" loading="lazy"
@@ -55,7 +55,20 @@
 <section aria-labelledby="approach-h">
   <div class="wrap">
     <h2 id="approach-h">How it was measured</h2>
-    <p>The bone model from the Blender plan was matched to the bone on the postoperative CT, which puts the planned trajectories into the postoperative scan. Each screw axis was taken from the metal of the screw shaft. For every screw: distance from the planned line at the entry point and at the tip, and the angle between plan and screw.</p>
+    <ol>
+      <li><b>Plan.</b> The bone model and the four planned trajectories were read from the original Blender file. The Blender scene turned out to be the preoperative CT shifted by a pure translation: after the shift the bone vertices match the segmentation exported from the CT to within 0.001&nbsp;mm, so there is no rotation, scaling or left–right flip.</li>
+      <li><b>Registration.</b> The preoperative CT was registered to the postoperative CT separately for T3 and T5: a coarse alignment from the screw pairs, then trimmed ICP on the bone surface of the vertebral body and pedicles. Metal with a 5&nbsp;mm margin and the decompressed posterior elements were left out.</li>
+      <li><b>Check.</b> The registration was repeated by a different method, intensity-based with mutual information. The two agreed within 0.3&nbsp;mm and 1°, and no result below changed by more than 0.4&nbsp;mm or 0.5°.</li>
+      <li><b>Screw axis.</b> Metal above 2500&nbsp;HU, rod and screw head removed, principal axis of the shaft.</li>
+      <li><b>Entry and tip.</b> Planned entry is where the planned axis meets bone on the preoperative CT; planned tip is the planned entry plus the length of the actual screw. Deviation is the perpendicular distance from the planned entry or tip to the actual screw axis. Insertion depth is not counted, because the guide does not control it.</li>
+      <li><b>Direction.</b> Each deviation was split into mediolateral and craniocaudal parts in a frame set by the vertebra.</li>
+      <li><b>Breach.</b> Gertzbein–Robbins grade read on the postoperative CT; a borderline case got the worse grade.</li>
+    </ol>
+    <figure>
+      <img src="../img/projects/3d-case6-registration.jpg" width="800" height="800" loading="lazy"
+           alt="Postoperative CT slices of T3 and T5, axial and sagittal, with the bone outline from the preoperative CT drawn on top in orange; the outlines follow the vertebral bodies and pedicles, and at T3 the outline of the removed lamina hangs over empty space">
+      <figcaption>Registration check: bone outline from the preoperative CT (orange) on the postoperative CT. At T3 the outline still shows the lamina that was removed in the decompression; that zone was excluded from the fit.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -64,21 +77,67 @@
     <h2 id="results-h">Results</h2>
     <div class="table-scroll">
       <table>
-        <thead><tr><th scope="col">Screw</th><th scope="col">Entry, mm</th><th scope="col">Tip, mm</th><th scope="col">Angle, °</th></tr></thead>
+        <thead><tr><th scope="col">Screw</th><th scope="col">Entry, mm</th><th scope="col">Tip, mm</th><th scope="col">Angle, °</th><th scope="col">Main component</th><th scope="col">GR</th></tr></thead>
         <tbody>
-          <tr><td>Th3 right</td><td>4.7</td><td>3.6</td><td>12.2</td></tr>
-          <tr><td>Th3 left</td><td>2.3</td><td>2.4</td><td>3.2</td></tr>
-          <tr><td>Th5 right</td><td>0.8</td><td>1.8</td><td>3.4</td></tr>
-          <tr><td>Th5 left</td><td>2.6</td><td>1.5</td><td>2.7</td></tr>
+          <tr><td>T3 right</td><td>1.6</td><td>3.3</td><td>8.0</td><td>tilted craniocaudally, tip 3.2&nbsp;mm caudal</td><td>B</td></tr>
+          <tr><td>T3 left</td><td>3.5</td><td>2.4</td><td>1.7</td><td>parallel shift, 2.3&nbsp;mm lateral and 2.5&nbsp;mm caudal at entry</td><td>B</td></tr>
+          <tr><td>T5 right</td><td>1.2</td><td>2.7</td><td>4.3</td><td>tip 2.2&nbsp;mm caudal, 1.5&nbsp;mm medial</td><td>B</td></tr>
+          <tr><td>T5 left</td><td>3.8</td><td>1.7</td><td>4.3</td><td>entry 3.7&nbsp;mm caudal</td><td>C</td></tr>
+          <tr><th scope="row">Median (range)</th><td>2.6 (1.2–3.8)</td><td>2.5 (1.7–3.3)</td><td>4.3 (1.7–8.0)</td><td></td><td></td></tr>
         </tbody>
       </table>
     </div>
-    <p>On average the screws entered 2.6&nbsp;mm and ended 2.3&nbsp;mm from the planned trajectory. No screw deviated more than 1&nbsp;mm toward the spinal canal. Three screws were within about 3° of the plan; one, Th3 right, was tilted about 12° in the craniocaudal direction.</p>
+    <p>Three of four screws were Gertzbein–Robbins A–B. The deviations had a direction: in 7 of the 8 entry and tip points the screw sat caudal to the plan, and the only grade C, T5 left, was the screw with the largest caudal shift at the entry. The largest shift toward the spinal canal was 1.5&nbsp;mm, at the tip of T5 right. One screw, T3 right, was tilted 8° craniocaudally; the other three were within 4.3°.</p>
     <figure>
-      <img src="../img/projects/3d-case6-accuracy.jpg" width="1000" height="691" loading="lazy"
-           alt="Four oblique CT slices, one along each screw: a blue planned line and an orange screw axis; in the top-left panel the two lines cross at an angle, in the others they nearly coincide">
-      <figcaption>CT slices along each screw. Blue: plan; orange: actual screw axis. Top: Th3 right, Th3 left. Bottom: Th5 right, Th5 left.</figcaption>
+      <img src="../img/projects/3d-case6-accuracy.jpg" width="1120" height="592" loading="lazy"
+           alt="Eight postoperative CT panels, two per screw, cut along the screw: the blue planned line and the orange screw axis. In the T3 right sagittal panel the lines cross at an angle; in T5 left they diverge at the entry">
+      <figcaption>CT cut along each screw, two planes per screw. Blue: plan; orange: actual screw axis.</figcaption>
     </figure>
+    <div class="figs">
+      <figure>
+        <img src="../img/projects/3d-case6-gr-t3-right.jpg" width="700" height="700" loading="lazy"
+             alt="Postoperative CT cross-section through the T3 right screw in the pedicle: the screw sits inside the pedicle cortex">
+        <figcaption>T3 right, grade B.</figcaption>
+      </figure>
+      <figure>
+        <img src="../img/projects/3d-case6-gr-t3-left.jpg" width="700" height="700" loading="lazy"
+             alt="Postoperative CT cross-section through the T3 left screw: the screw touches the inferolateral edge of the pedicle">
+        <figcaption>T3 left, grade B: at the inferolateral edge of the pedicle.</figcaption>
+      </figure>
+      <figure>
+        <img src="../img/projects/3d-case6-gr-t5-right.jpg" width="700" height="700" loading="lazy"
+             alt="Postoperative CT cross-section through the T5 right screw: thin cortex preserved around the screw">
+        <figcaption>T5 right, grade B: through a thin pedicle, cortex just preserved.</figcaption>
+      </figure>
+      <figure>
+        <img src="../img/projects/3d-case6-gr-t5-left.jpg" width="700" height="700" loading="lazy"
+             alt="Postoperative CT cross-section through the T5 left screw: the screw breaks through the inferior wall of the pedicle">
+        <figcaption>T5 left, grade C: inferior breach of 2–4&nbsp;mm.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="guide-h">
+  <div class="wrap">
+    <h2 id="guide-h">Guide design check</h2>
+    <p>The guides and the bone model share one coordinate system, so the fit of each guide could be measured from the plan itself.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col"></th><th scope="col">T3 guide</th><th scope="col">T5 guide</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Gap on the bearing surface</th><td>0.1–0.4&nbsp;mm</td><td>0.1–0.3&nbsp;mm</td></tr>
+          <tr><th scope="row">Contact area (gap &lt;0.5&nbsp;mm)</th><td>790&nbsp;mm²</td><td>820&nbsp;mm²</td></tr>
+          <tr><th scope="row">Support pads</th><td>3: two at the entry points, one on the spinous process</td><td>3: same layout</td></tr>
+          <tr><th scope="row">Craniocaudal span of support</th><td>30&nbsp;mm</td><td>41&nbsp;mm</td></tr>
+          <tr><th scope="row">Drill channel, diameter × length</th><td>4.0 × 45–48&nbsp;mm</td><td>4.0 × 33&nbsp;mm</td></tr>
+          <tr><th scope="row">Max drill tilt in channel (3&nbsp;mm drill)</th><td>1.2–1.3°</td><td>1.7°</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Manufacturing, from the saved print file of the T5 guide: PLA on a Picaso Designer X Pro, sliced in Cura 4.13, 0.2&nbsp;mm layers, 10&nbsp;% infill, raft and supports, about 3&nbsp;hours of printing. Sterilisation by low-temperature plasma (Sterrad), chosen so that the PLA would not deform. Before surgery a guide was in some cases test-drilled on a printed bone model.</p>
+
+    <p>Both guides rest on the three-point support they were designed for: two pads on the posterior elements next to the entry points and one on the spinous process. The small gap comes from dilating the bone mask before the guide was built. Contact area is almost the same at both levels, so it does not explain why T3 right tilted. What differs is the craniocaudal span of the support, 30&nbsp;mm at T3 against 41&nbsp;mm at T5, which gives the T3 guide a shorter lever against rocking in the sagittal plane, the same plane as the 8° tilt. Drill play in the channel allows at most 1.7°, so it cannot account for the tilt either.</p>
   </div>
 </section>
 
@@ -86,11 +145,20 @@
   <div class="wrap">
     <h2 id="lim-h">Limitations</h2>
     <ul>
-      <li>One patient, four screws, measured retrospectively.</li>
-      <li>Any guidance method, navigation or guides, has some error. Here it may come from the guide not sitting perfectly tight on the vertebra or from slight play of the drill in the guide sleeve.</li>
-      <li>The measurement itself carries about 1&nbsp;mm of registration error.</li>
-      <li>Next: the same measurement for the other guided cases if their postoperative CT can be found.</li>
+      <li>One patient, four screws, measured retrospectively. The numbers describe this case, not the method in general.</li>
+      <li>Registration error is about 1&nbsp;mm (RMS 1.2&nbsp;mm at T3, 1.0&nbsp;mm at T5). Differences below that cannot be told apart from measurement error. T3 carries the metastasis, so it has less intact bone to register on.</li>
+      <li>The screw axis comes from metal on CT, which blooms; the tip position is uncertain by about half a millimetre.</li>
+      <li>Verification of the printed guides was functional, a test drilling on a printed bone model in some cases; their dimensions were not measured against the design. FDM holes and thin walls can come out a few tenths of a millimetre off, and that error is folded into the deviations above.</li>
+      <li>Gertzbein–Robbins grades were read by the surgeon who planned and placed the screws, without blinding.</li>
+      <li>The cause of the caudal pattern and of the T3 right tilt was not observed directly. Drill play is ruled out (≤1.7°); the most likely remaining cause is the guide rocking or not seating fully, through soft tissue left on the bearing surfaces and the shorter craniocaudal support at T3. For the next design: extend the support craniocaudally, skeletonize the bearing surfaces cleanly, and confirm seating before drilling.</li>
     </ul>
+    <h3>What I would set up next time</h3>
+    <ul>
+      <li>Acceptance criteria written before surgery: for example, all screws Gertzbein–Robbins A–B and entry deviation under 2&nbsp;mm.</li>
+      <li>The test drilling on a printed model made routine for every guide and recorded, plus a dimensional check of the channel with a gauge pin.</li>
+      <li>Postoperative CT measured routinely with this pipeline, so that accuracy is tracked across cases rather than reconstructed years later.</li>
+    </ul>
+    <p class="note">Images are de-identified: no names, IDs or dates are shown.</p>
   </div>
 </section>
 
