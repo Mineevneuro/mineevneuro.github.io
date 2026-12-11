@@ -71,6 +71,7 @@ li + li { margin-top: 0.4em; }
 .label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); }
 
 /* ---------- Top bar ---------- */
+html { scroll-padding-top: 4rem; }
 .site-nav {
   position: sticky; top: 0; z-index: 5;
   background: color-mix(in srgb, var(--bg) 88%, transparent);
@@ -85,12 +86,27 @@ li + li { margin-top: 0.4em; }
   margin-right: auto; color: var(--text); font-weight: 800; text-decoration: none; letter-spacing: -0.01em;
 }
 .site-nav .home span { color: var(--accent); }
-.site-nav a:not(.home) {
+.site-nav .nav-links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.site-nav .nav-links a {
   color: var(--text); text-decoration: none; font-size: 0.85rem; font-weight: 600;
   padding: 0.4em 0.95em; border: 1px solid var(--border); border-radius: 999px; background: var(--card);
 }
-.site-nav a:not(.home):hover { border-color: var(--text); }
-@media (max-width: 34rem) { .site-nav .opt { display: none; } }
+.site-nav .nav-links a:hover { border-color: var(--text); }
+.site-nav .home[aria-current] { text-decoration: underline; text-decoration-color: var(--accent); }
+body:has(#projects:target, #clinical:target, #technology:target) .site-nav .home { text-decoration: none; }
+.site-nav .nav-links a[aria-current],
+body:has(#projects:target) .site-nav a[href="#projects"],
+body:has(#clinical:target) .site-nav a[href="#clinical"],
+body:has(#technology:target) .site-nav a[href="#technology"] {
+  background: var(--accent-soft); border-color: var(--accent);
+}
+@media (max-width: 38rem) {
+  html { scroll-padding-top: 5.5rem; }
+  .site-nav .wrap { padding: 0.5rem 0.75rem; }
+  .site-nav .nav-links { width: 100%; gap: 0.35rem; }
+  .site-nav .nav-links a { padding-inline: 0.45em; font-size: 0.8rem; }
+}
+@media (max-width: 24rem) { html { scroll-padding-top: 8rem; } }
 
 /* ---------- Pills ---------- */
 .pills { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 0; list-style: none; }
@@ -243,6 +259,8 @@ thead th { color: var(--faint); font-size: 0.72rem; letter-spacing: 0.12em; text
 code { font-family: var(--mono); font-size: 0.9em; }
 
 /* ---------- Case pages ---------- */
+.case .project-back { max-width: 58rem; padding-top: 1rem; }
+.project-back + .case-head { padding-top: 1.25rem; }
 .case-head { padding: 3rem 0 1rem; }
 .case-head .tagline { font-size: 1.1rem; color: var(--muted); max-width: 46rem; margin-bottom: 1.5rem; }
 .case-head .facts { max-width: 46rem; }
