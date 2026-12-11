@@ -3,14 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vladimir Mineev · neurosurgeon, surgical planning, medical imaging</title>
-  <meta name="description" content="Neurosurgeon (spine, peripheral nerve, interventional pain), 2020–2025. Patient-specific 3D-printed guides, surgical navigation, medical imaging. Hanoi, Vietnam.">
+  <title>Vladimir Mineev, MD · clinical engineering, medical imaging, medical device R&amp;D</title>
+  <meta name="description" content="Neurosurgeon with hands-on experience in patient-specific surgical devices, medical additive manufacturing, clinical research and computational surgical planning. Hanoi, Vietnam.">
   <meta name="color-scheme" content="light dark">
-  <meta property="og:title" content="Vladimir Mineev">
-  <meta property="og:description" content="Neurosurgeon (spine, peripheral nerve, interventional pain): 1,000+ operations incl. assists (425 as primary surgeon), ~2,000 fluoroscopy/US-guided interventional pain procedures; patient-specific 3D printing: 10+ surgical guides, 25–30 anatomical models.">
-  <meta property="og:image" content="https://mineevneuro.github.io/img/portrait.jpg">
+  <link rel="canonical" href="https://mineevneuro.github.io/">
+  <meta property="og:title" content="Vladimir Mineev, MD · Clinical engineering, medical imaging, medical device R&amp;D">
+  <meta property="og:description" content="Neurosurgeon with hands-on experience in patient-specific surgical devices, medical additive manufacturing, clinical research and computational surgical planning. Hanoi, Vietnam.">
+  <meta property="og:image" content="https://mineevneuro.github.io/img/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Vladimir Mineev, MD: clinical engineering, medical imaging, medical device R&amp;D">
   <meta property="og:url" content="https://mineevneuro.github.io/">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Vladimir Mineev, MD">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23d9461c%22/%3E%3Ctext x=%2232%22 y=%2243%22 font-family=%22Helvetica,Arial,sans-serif%22 font-size=%2230%22 font-weight=%22800%22 fill=%22white%22 text-anchor=%22middle%22%3EVM%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -21,9 +27,9 @@
   <div class="wrap">
     <a class="home" href="index.html">mineev<span>.</span>neuro</a>
     <a href="#projects">Projects</a>
+    <a href="research.html">Research</a>
     <a class="opt" href="#clinical">Clinical</a>
     <a class="opt" href="#technology">Technology</a>
-    <a class="opt" href="#talks">Talks</a>
     <a href="cv.pdf">CV</a>
   </div>
 </nav>
@@ -31,14 +37,14 @@
 <header class="hero">
   <div class="wrap">
     <div class="text">
-      <p class="eyebrow">Neurosurgeon / Surgical planning / Medical imaging</p>
-      <h1>Vladimir Mineev</h1>
+      <p class="eyebrow">Clinical engineering / Medical imaging / Medical device R&amp;D</p>
+      <h1>Vladimir Mineev, MD</h1>
       <p class="sub">Vlad · Hanoi, Vietnam</p>
-      <p class="intro">Spine and peripheral nerve surgeon and interventional pain physician, 2020–2025. I designed and printed patient-specific surgical guides and worked with optical and AR navigation.</p>
-      <p class="intro">Since 2026 I work in medtech as a freelance clinical consultant (Upwork, Kolabtree). Open to roles in:</p>
+      <p class="intro">Neurosurgeon with hands-on experience in patient-specific surgical devices, medical additive manufacturing, clinical research and computational surgical planning. Spine, peripheral nerve and interventional pain practice, 2020–2025.</p>
+      <p class="intro">In the hospital I covered, alone, work that a specialized lab divides between clinicians, design engineers and manufacturing staff. Now I want to work inside such a team: a research role in a multidisciplinary medical device group, with room to grow. Since 2026 I work as a freelance clinical consultant (Upwork, Kolabtree). Interested in:</p>
       <ul class="intro roles">
-        <li><strong>Clinical application specialist</strong> for navigation, robotics and surgical planning</li>
-        <li><strong>Medical imaging:</strong> segmentation and annotation</li>
+        <li><strong>Medical device R&amp;D and clinical engineering:</strong> patient-specific devices, additive manufacturing, functional verification</li>
+        <li><strong>Medical imaging and surgical planning:</strong> segmentation, registration, navigation</li>
         <li><strong>Medical device software:</strong> I write Python and C and know the IEC&nbsp;62304 and ISO&nbsp;14971 requirements from self-study</li>
       </ul>
       <ol class="rows" aria-label="Career">
@@ -48,6 +54,7 @@
         <li><span class="y">2023</span><span>Neurosurgeon, Medica pain clinic</span><span class="label">2025</span></li>
         <li><span class="y">2024</span><span>Neurosurgeon, “New Technologies” neurosurgical center</span><span class="label">2025</span></li>
       </ol>
+      <p class="intro small">Signed professional recommendation from the Head of Neurosurgery Department, available upon request.</p>
       <ul class="pills">
         <li><a class="pill primary" href="cv.pdf">CV (PDF)</a></li>
         <li><a class="pill" href="https://www.linkedin.com/in/mineevneuro/">LinkedIn</a></li>
@@ -63,22 +70,49 @@
 
 <main id="main">
 
+<section id="focus" aria-labelledby="focus-h">
+  <div class="wrap">
+    <div class="sec-head"><span class="n">01</span><h2 id="focus-h">What I bring to a device team</h2></div>
+    <div class="skills">
+      <div><h3>Clinical requirements</h3><p>Turning a surgical goal into device requirements: trajectory, contact surface, how the device is handled in the wound. <a href="projects/sacral-chordoma-guides.html">Chordoma guides</a></p></div>
+      <div><h3>Patient-specific devices</h3><p>Drill and cutting guides, a vertebroplasty guide, anatomical and rehearsal models, designed and made in the hospital. <a href="projects/patient-specific-3d-printing.html">10 documented cases</a></p></div>
+      <div><h3>Surgical anatomy &amp; biomechanics</h3><p>A neurosurgeon's view of the spine, peripheral nerves and skull: where a guide can rest, what moves under load, where a breach is dangerous.</p></div>
+      <div><h3>Image processing &amp; geometry</h3><p>CT/MRI segmentation, registration, trajectory and deviation measurement in Python. <a href="projects/screw-accuracy.html">Screw accuracy</a>, <a href="https://github.com/Mineevneuro/PedicleAxis">PedicleAxis</a></p></div>
+      <div><h3>Verification &amp; clinical use</h3><p>Fit checks on printed models, sterilization effects, postoperative CT against the plan. Clinical practice, not industrial validation.</p></div>
+      <div><h3>Clinical research</h3><p>Responsible investigator of an ethics-approved study; peer-reviewed article; conference work. <a href="research.html">Research record</a></p></div>
+    </div>
+    <p class="note">Most of this I did as one person across roles that a specialized lab gives to clinicians, design engineers, manufacturing and QA. What I am looking for is the interdisciplinary team, not another solo setup.</p>
+  </div>
+</section>
+
 <section id="projects" aria-labelledby="projects-h">
   <div class="wrap">
-    <div class="sec-head"><span class="n">01</span><h2 id="projects-h">Projects</h2></div>
+    <div class="sec-head"><span class="n">02</span><h2 id="projects-h">Projects</h2></div>
 
     <article class="card featured">
-      <img src="img/projects/3d-guide-in-or.jpg" width="960" height="1200" loading="lazy"
-           alt="3D-printed patient-specific guide held in a gloved hand in the operating room">
+      <img src="img/projects/chordoma-case3-guide-cad.jpg" width="1200" height="788" loading="lazy"
+           alt="Blender render of a sacrum with an orange patient-specific cutting guide on its posterior surface">
       <div class="body">
-        <span class="tag">Clinical · done</span>
-        <h3><a href="projects/patient-specific-3d-printing.html">Patient-specific 3D-printed surgical guides</a></h3>
-        <p>Drill guides for pedicle and translaminar screws, cutting guides for sacral chordoma, a vertebroplasty guide, skull models for titanium mesh. Segmented, designed in Blender, printed, sterilized and used in the operating room. Before that, about 10 pediatric cranial cases in residency.</p>
-        <p class="metric"><b>10</b>clinical cases · R0 in 2 of 2 chordoma resections</p>
+        <span class="tag">Clinical engineering · case study</span>
+        <h3><a href="projects/sacral-chordoma-guides.html">Patient-specific cutting guides for sacral chordoma resection</a></h3>
+        <p>Two design iterations: the first carried the planned resection line into the wound, the second added a guiding surface for the ultrasonic saw. Used in two operations; the case study separates what was observed from what was never tested.</p>
+        <p class="metric"><b>2</b>cases · histologically negative margins in both · one-year MRI follow-up</p>
       </div>
     </article>
 
     <ul class="cards two">
+      <li>
+        <article class="card">
+          <img src="img/projects/3d-guide-in-or.jpg" width="960" height="1200" loading="lazy"
+               alt="3D-printed patient-specific guide held in a gloved hand in the operating room">
+          <div class="body">
+            <span class="tag">Clinical engineering · series</span>
+            <h3><a href="projects/patient-specific-3d-printing.html">Patient-specific 3D-printed surgical guides and models</a></h3>
+            <p>Drill guides for pedicle and translaminar screws, a vertebroplasty guide, skull models for titanium mesh, craniosynostosis rehearsal models. Segmented, designed in Blender, printed, sterilized, used in the operating room.</p>
+            <p class="metric"><b>10</b>documented cases · 10+ guides · 25–30 models</p>
+          </div>
+        </article>
+      </li>
       <li>
         <article class="card">
           <img src="img/projects/3d-case6-accuracy.jpg" width="1120" height="592" loading="lazy"
@@ -88,6 +122,16 @@
             <h3><a href="projects/screw-accuracy.html">Guided screw accuracy on postoperative CT</a></h3>
             <p>Registered the Blender plan to the postoperative CT and measured where four guide-placed screws actually went.</p>
             <p class="metric"><b>2.6&nbsp;mm</b>median deviation · Gertzbein–Robbins B in 3 screws, C in 1</p>
+          </div>
+        </article>
+      </li>
+      <li>
+        <article class="card">
+          <div class="body">
+            <span class="tag">Software · in development</span>
+            <h3><a href="https://github.com/Mineevneuro/PedicleAxis">PedicleAxis</a></h3>
+            <p>Semi-automated, CT-based planner for lumbar pedicle screw trajectories, working on segmentation masks: the surgeon sets the trajectory, the tool reports linear deviation and how it grows with angular error at the entry point. My CS50x final project; research use only.</p>
+            <p class="metric"><b>Python</b>Qt · VTK · NumPy · SimpleITK · open on GitHub</p>
           </div>
         </article>
       </li>
@@ -115,24 +159,41 @@
   </div>
 </section>
 
+<section id="path" aria-labelledby="path-h">
+  <div class="wrap">
+    <div class="sec-head"><span class="n">03</span><h2 id="path-h">Path</h2><span class="aside"><a href="research.html">Full research record →</a></span></div>
+    <div class="box">
+      <ol class="rows">
+        <li><span class="y">2019</span><span>Research in neurosurgery starts: first published abstract, as a student.</span><span class="label">Research</span></li>
+        <li><span class="y">2020</span><span>Residency at Almazov Centre. First medical 3D printing: skull models for planning and rehearsing craniosynostosis surgery, learned from a pediatric neurosurgeon.</span><span class="label">3D printing</span></li>
+        <li><span class="y">2020–24</span><span>Imaging, segmentation, anatomical models, patient-specific guide design and in-house printing. The program existed before me; for a period I ran its full cycle alone, from DICOM to the operating room.</span><span class="label">Clinical engineering</span></li>
+        <li><span class="y">2022</span><span>Team member on a Russian Science Foundation proposal for patient-specific CFR-PEEK interbody implants; submitted, not funded.</span><span class="label">Research</span></li>
+        <li><span class="y">2023</span><span>Peer-reviewed article and conference contributions; responsible investigator of a remote patient-monitoring study (ethics approval, recruitment started).</span><span class="label">Research</span></li>
+        <li><span class="y">2024–25</span><span>Main work moves to pain medicine: ultrasound- and fluoroscopy-guided interventional procedures, clinical workflow and protocols of the pain service.</span><span class="label">Pain medicine</span></li>
+        <li><span class="y">2026</span><span>Programming and medical data; building PedicleAxis.</span><span class="label">Software</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
 <section id="clinical" aria-labelledby="clinical-h">
   <div class="wrap">
-    <div class="sec-head"><span class="n">02</span><h2 id="clinical-h">Clinical work</h2><span class="aside">St.&nbsp;Petersburg, 2020–2025</span></div>
+    <div class="sec-head"><span class="n">04</span><h2 id="clinical-h">Clinical work</h2><span class="aside">St.&nbsp;Petersburg, 2020–2025</span></div>
 
     <ul class="stats">
       <li><b>1,000+</b><span>operations incl. assists, 425 as primary surgeon</span></li>
       <li><b>~2,000</b><span>fluoroscopy- and ultrasound-guided interventional pain procedures</span></li>
       <li><b>0 → 3–5</b><span>procedures a day in the pain center we set up</span></li>
-      <li><b>~60</b><span>patients in an mHealth remote-monitoring trial</span></li>
+      <li><b>2023</b><span>remote patient-monitoring study as responsible investigator</span></li>
     </ul>
     <div class="box">
       <ul>
         <li><strong>Interventional pain center at Almazov, from 2022.</strong> Set up as a team with a neurologist, a cardiologist and a rheumatologist; I was the main driver on the procedural side, without a formal head-of-unit title. Took part in getting the neurosurgical accreditation for the facility, started RF ablation and minimally invasive procedures, and was the only physician doing ultrasound-guided interventions. Co-wrote the SOPs and referral pathways and handed my part of the service to a successor. It still runs.</li>
-        <li><strong>3D printing in the department.</strong> Set up the pipeline from CT/MRI to a sterile guide in the operating room. <a href="projects/patient-specific-3d-printing.html">10 documented cases</a>; the cervical and thoracic guides were part of a hospital clinical study.</li>
-        <li><strong>mHealth trial with Medsenger, 2023.</strong> Remote monitoring of degenerative spine disease and follow-up after conservative treatment, blocks and surgery: questionnaires, activity tracker data, symptoms, medication intake. I was the responsible investigator; the Almazov ethics committee approved the protocol and the informed consent form in May 2023.</li>
+        <li><strong>3D printing in the department.</strong> The program existed before me; for a period I ran its whole cycle alone, from CT/MRI to a sterile guide in the operating room. <a href="projects/patient-specific-3d-printing.html">10 documented cases</a>; the cervical and thoracic guides were part of a hospital clinical study.</li>
+        <li><strong>mHealth trial with Medsenger, 2023.</strong> Remote monitoring of degenerative spine disease and follow-up after conservative treatment, blocks and surgery: questionnaires, activity tracker data, symptoms, medication intake. I was the responsible investigator; the Almazov ethics committee approved the protocol and the informed consent form in May 2023, and recruitment started. I did not complete it: in 2024 my work moved to pain medicine. <a href="research.html#mhealth">Details</a>.</li>
         <li><strong>Surgery:</strong> decompression, fusion, ACDF, spine and peripheral nerve tumors, nerve trauma, cranioplasty with titanium implants. <strong>Pain:</strong> X-ray and ultrasound-guided injections, thermal and pulsed RF ablation, vertebral augmentation.</li>
         <li><strong>Nothing blind:</strong> pedicle screw fixation was done under C-arm fluoroscopy or navigation, blocks and injections under ultrasound or C-arm.</li>
-        <li>Trained 4 residents. Russian Federation medical licence, neurosurgery, since 2022.</li>
+        <li>Trained 4 residents. Russian Federation medical license, neurosurgery, since 2022.</li>
       </ul>
     </div>
     <div class="figs three portrait">
@@ -157,7 +218,7 @@
 
 <section id="technology" aria-labelledby="technology-h">
   <div class="wrap">
-    <div class="sec-head"><span class="n">03</span><h2 id="technology-h">Surgical technology I used</h2></div>
+    <div class="sec-head"><span class="n">05</span><h2 id="technology-h">Surgical technology I used</h2></div>
     <div class="box">
       <dl class="facts">
         <dt>Navigation</dt><dd>Medtronic StealthStation S7 (optical): ~100 navigated operations, 2020–2025 (my estimate). Took part in the department's first frameless navigated brain biopsy, 2020: registration error 1.7&nbsp;mm.</dd>
@@ -197,7 +258,7 @@
 
 <section id="skills" aria-labelledby="skills-h">
   <div class="wrap">
-    <div class="sec-head"><span class="n">04</span><h2 id="skills-h">Skills</h2></div>
+    <div class="sec-head"><span class="n">06</span><h2 id="skills-h">Skills</h2></div>
     <div class="skills">
       <div>
         <h3>Clinical</h3>
@@ -227,25 +288,18 @@
   </div>
 </section>
 
-<section id="talks" aria-labelledby="talks-h">
+<section id="research" aria-labelledby="research-h">
   <div class="wrap">
-    <div class="sec-head"><span class="n">05</span><h2 id="talks-h">Talks, publications &amp; awards</h2></div>
+    <div class="sec-head"><span class="n">07</span><h2 id="research-h">Research record</h2><span class="aside"><a href="research.html">All entries →</a></span></div>
     <div class="box">
       <ol class="rows">
-        <li><span class="y">2024</span><span>Carpal tunnel syndrome: current state of the problem</span><span class="label">Chronic Pain conf.</span></li>
-        <li><span class="y">2023</span><span>3D printing in spine surgery: current state and prospects</span><span class="label">Neurosurgical Forum</span></li>
-        <li><span class="y">2023</span><span>Individual navigation guides in endoscopic transnasal chiasmal-sellar surgery</span><span class="label">Neurosurgical Forum</span></li>
-        <li><span class="y">2023</span><span>Mobile health technologies in spine surgery</span><span class="label">Fundamental Science for Practical Medicine</span></li>
-        <li><span class="y">2023</span><span>Mobile health in interventional and surgical treatment of degenerative spine disease</span><span class="label">Chronic Pain conf.</span></li>
-        <li><span class="y">2023</span><span>Kovalenko RA, Osipova NV, Mineev VA, Mitrofanova LB. Symptomatic arachnoiditis ossificans associated with syringomyelia. <a href="https://doi.org/10.14531/ss2023.1.93-101">doi:10.14531/ss2023.1.93-101</a></span><span class="label">Publication</span></li>
-        <li><span class="y">2021</span><span>Posthemorrhagic hydrocephalus in children under 2 months: surgical results</span><span class="label">3rd-degree diploma, Almazov forum</span></li>
-        <li><span class="y">2021</span><span>Mineev VA, Bazarkhandaeva TB, Kim AV, Samochernykh KA. Results of surgical treatment of posthemorrhagic hydrocephalus in children under two months. Russian Neurosurgical Journal named after Prof. A.L. Polenov. 2021;13(special issue):175</span><span class="label">Abstract</span></li>
-        <li><span class="y">2021</span><span>Mineev VA, Bazarkhandaeva TB. Results of surgical treatment of posthemorrhagic hydrocephalus in children under two months. Translational Medicine. 2021;(suppl. 2):185</span><span class="label">Abstract</span></li>
-        <li><span class="y">2021</span><span>Revascularization methods in surgery of complex and giant middle cerebral artery aneurysms</span><span class="label">II Young Neurosurgeons conf.</span></li>
-        <li><span class="y">2020</span><span>Student surgical olympiad (M.I. Perelman), regional stage: 1st place as a team in microsurgery, nerve suture and drilling</span><span class="label">Award</span></li>
-        <li><span class="y">2019</span><span>Mineev VA, Alekseeva KO. Long-term effect of revascularization surgery in moyamoya disease. Russian Journal of Neurosurgery (Neyrokhirurgiya). 2019;21(3 suppl):59–60. I All-Russian Conference of Young Neurosurgeons</span><span class="label">Abstract</span></li>
-        <li><span class="y">2019</span><span>Student surgical olympiad (M.I. Perelman), Southern regional round: 2nd place in peripheral neurosurgery</span><span class="label">Award</span></li>
+        <li><span class="y">2023</span><span>Kovalenko RA, Osipova NV, Mineev VA, Mitrofanova LB. Symptomatic arachnoiditis ossificans associated with syringomyelia. <em>Khirurgiya Pozvonochnika</em>. 2023;20(1):93–101. <a href="https://doi.org/10.14531/ss2023.1.93-101">doi</a></span><span class="label">Journal article</span></li>
+        <li><span class="y">2023</span><span>3D printing in spine surgery; patient-specific navigation guides in transnasal surgery. Neurosurgical Forum, Moscow</span><span class="label">Co-author, 2 talks</span></li>
+        <li><span class="y">2023</span><span>Remote patient monitoring with mobile health in spine surgery and pain treatment</span><span class="label">Responsible investigator</span></li>
+        <li><span class="y">2022</span><span>Patient-specific CFR-PEEK interbody implants, Russian Science Foundation proposal</span><span class="label">Submitted, not funded</span></li>
+        <li><span class="y">2021</span><span>Posthemorrhagic hydrocephalus in infants: two presentations, two abstracts, third-degree diploma at the Almazov Youth Medical Forum</span><span class="label">First author</span></li>
       </ol>
+      <p><a class="pill" href="research.html">Research &amp; clinical engineering: publications, conference contributions, projects, education</a></p>
     </div>
   </div>
 </section>

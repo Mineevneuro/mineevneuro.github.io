@@ -26,7 +26,7 @@
     <h1>Patient-specific 3D-printed surgical guides</h1>
     <p class="tagline">10 clinical cases at Almazov National Medical Research Centre: drill guides, cutting guides, a vertebroplasty guide and anatomical models designed from the patient's CT/MRI and used in the operating room.</p>
     <dl class="facts">
-      <dt>Role</dt><dd>Built the pipeline; segmentation, design, printing, intraoperative use</dd>
+      <dt>Role</dt><dd>The program existed in the department before me; for a period I ran its full cycle alone: segmentation, design, printing, sterilization workflow, checks, intraoperative use</dd>
       <dt>Setup</dt><dd>Picaso Designer X Pro (FDM) in the neurosurgical department, PLA, low-temperature plasma sterilization (Sterrad)</dd>
       <dt>Software</dt><dd>Materialise Mimics (most used), 3D Slicer, Inobitec, ITK-SNAP; Blender for design</dd>
       <dt>Period</dt><dd>2021–2025; <a href="#early-h">~10 pediatric cranial cases in residency</a>, 2020–2021</dd>
@@ -60,7 +60,7 @@
     </ol>
     <ul>
       <li><strong>Drill guides:</strong> screw trajectories modeled as cylinders through the vertebra; the guide's contact surface is taken from the segmented vertebra at each level.</li>
-      <li><strong>Cutting guides:</strong> sacrum and tumor segmented; the resection plane is set along the planned margin and turned into a slotted matrix for an ultrasonic bone scalpel. Version 2 (Case 3) changed the matrix geometry for better fit and stability.</li>
+      <li><strong>Cutting guides:</strong> sacrum and tumor segmented; the resection plane is set along the planned margin and turned into a slotted matrix for an ultrasonic bone scalpel. Version 2 (Case 3) changed the matrix geometry for better fit and stability. <a href="sacral-chordoma-guides.html">Case study: sacral chordoma cutting guides</a>.</li>
       <li><strong>Vertebroplasty guide:</strong> two channels set the needle trajectories into the vertebral body for open vertebroplasty.</li>
       <li><strong>Anatomical models:</strong> bone with vessels for approach planning (L4), skull with defect for pre-bending titanium mesh.</li>
     </ul>
@@ -140,7 +140,7 @@
       <figure>
         <img src="../img/projects/3d-sacrum-guide-render.jpg" width="1200" height="1200" loading="lazy"
              alt="Blender render of the sacrum with an orange patient-specific cutting guide seated on its posterior surface">
-        <figcaption>Case 3: cutting guide v2 on the sacral model (Blender).</figcaption>
+        <figcaption>Case 3: cutting guide on the sacral model (Blender).</figcaption>
       </figure>
       <figure>
         <img src="../img/projects/3d-sacrum-printed.jpg" width="1200" height="1200" loading="lazy"
@@ -239,7 +239,7 @@
     <h2 id="lim-h">Limitations / next steps</h2>
     <ul>
       <li>Case series from one center, no control group; outcomes are per case, not a comparison with navigation or freehand.</li>
-      <li>Also tried, not developed further: patient-specific navigation guides for endoscopic transnasal chiasmal-sellar surgery (presented at the Nationwide Neurosurgical Forum, 2023). See below.</li>
+      <li>Also tried, not developed further: patient-specific navigation guides for endoscopic transnasal chiasmal-sellar surgery (Neurosurgical Forum, Moscow, 2023; I was a co-author). See below.</li>
       <li>Screw accuracy against the plan is measured for one case only (Case 6, 4 screws).</li>
       <li>Segmentation and guide design were manual: about 1.5&nbsp;hours of hands-on work per case, plus about 10&nbsp;hours of printing.</li>
       <li>Next: automate the planning step, see <a href="pedicle-screw-planning.html">automated pedicle screw planning</a>.</li>

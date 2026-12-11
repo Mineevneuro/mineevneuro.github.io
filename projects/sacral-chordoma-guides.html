@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sacral chordoma cutting guides · Vladimir Mineev</title>
+  <meta name="description" content="Patient-specific cutting guides for sacral chordoma resection: two design iterations, clinical use in two cases, engineering limitations and proposed testing.">
+  <link rel="canonical" href="https://mineevneuro.github.io/projects/sacral-chordoma-guides.html">
+  <meta property="og:title" content="Sacral chordoma cutting guides · Vladimir Mineev">
+  <meta property="og:description" content="Patient-specific cutting guides for sacral chordoma resection: two design iterations, clinical use in two cases, engineering limitations and proposed testing.">
+  <meta property="og:image" content="https://mineevneuro.github.io/img/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Vladimir Mineev, MD: clinical engineering, medical imaging, medical device R&amp;D">
+  <meta property="og:url" content="https://mineevneuro.github.io/projects/sacral-chordoma-guides.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vladimir Mineev, MD">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23d9461c%22/%3E%3Ctext x=%2232%22 y=%2243%22 font-family=%22Helvetica,Arial,sans-serif%22 font-size=%2230%22 font-weight=%22800%22 fill=%22white%22 text-anchor=%22middle%22%3EVM%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="case">
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="site-nav" aria-label="Main">
+  <div class="wrap">
+    <a class="home" href="../index.html">mineev<span>.</span>neuro</a>
+    <a href="../index.html#projects">All projects</a>
+  </div>
+</nav>
+
+<main id="main">
+<header class="case-head">
+  <div class="wrap">
+    <p><span class="tag">Clinical engineering · case study</span></p>
+    <h1>Patient-specific cutting guides for sacral chordoma resection</h1>
+    <p class="tagline">Clinical implementation and design iterations. Two resection guides, designed from preoperative imaging and used in two operations: what they were meant to do, what was observed, and what would have to be tested before calling the design reliable.</p>
+    <dl class="facts">
+      <dt>My role</dt><dd>Segmentation, guide design, printing and pre-use check on the printed model; intraoperative application with the operating team</dd>
+      <dt>Setting</dt><dd>Neurosurgery, Almazov National Medical Research Centre, Saint Petersburg</dd>
+      <dt>Cases</dt><dd>2: Case&nbsp;2 planned on CT, Case&nbsp;3 on MRI (numbering as in the <a href="patient-specific-3d-printing.html">3D printing series</a>)</dd>
+      <dt>Tools</dt><dd>3D Slicer, Blender; Picaso Designer X Pro (FDM), PLA; low-temperature plasma sterilization (Sterrad)</dd>
+      <dt>Observed</dt><dd>Histologically negative resection margins in both cases; one-year follow-up with control MRI in both</dd>
+    </dl>
+  </div>
+</header>
+
+<section aria-labelledby="problem-h">
+  <div class="wrap">
+    <h2 id="problem-h">Clinical problem</h2>
+    <p>Sacral chordoma is treated by en-bloc resection, and local recurrence is linked to the status of the resection margin. The osteotomy therefore has to follow a line planned on imaging, at a safe distance from the tumor, on a bone surface that offers few reliable landmarks once it is exposed. The guide's job is to carry that planned line from the computer into the operative field.</p>
+  </div>
+</section>
+
+<section aria-labelledby="workflow-h">
+  <div class="wrap">
+    <h2 id="workflow-h">Workflow</h2>
+    <ol class="pipeline" aria-label="Workflow">
+      <li>CT or MRI</li>
+      <li>Segmentation: sacrum and tumor (3D Slicer)</li>
+      <li>Resection line on the model</li>
+      <li>Guide design (Blender)</li>
+      <li>FDM print, PLA, with a bone model</li>
+      <li>Fit check on the model</li>
+      <li>Sterrad</li>
+      <li>Operating room</li>
+    </ol>
+    <p>The contact surface of each guide was taken from the segmented posterior sacrum, so the guide seats in one position on the bone. Each guide was printed together with a model of the same patient's sacrum and checked on it before sterilization.</p>
+  </div>
+</section>
+
+<section aria-labelledby="v1-h">
+  <div class="wrap">
+    <h2 id="v1-h">Version 1: transferring the resection line</h2>
+    <p>The first guide was designed to mark the planned resection line on the bone. It could be used together with the ultrasonic bone scalpel, but it had no surface designed to steer the instrument: the surgeon followed the guide's edge by hand. In the wound it proved awkward to handle.</p>
+  </div>
+</section>
+
+<section aria-labelledby="v2-h">
+  <div class="wrap">
+    <h2 id="v2-h">Version 2: a guiding surface for the saw</h2>
+    <p>The second iteration added a surface designed for the ultrasonic saw to run along, so the instrument follows the planned line instead of the surgeon's eye. The geometry of the guide was also changed for better fit and stability on the bone.</p>
+  </div>
+</section>
+
+<section aria-labelledby="renders-h">
+  <div class="wrap">
+    <h2 id="renders-h">Design renders</h2>
+    <p>Blender renders from the two cases' project files.</p>
+    <figure>
+      <img src="../img/projects/chordoma-case2-guide-cad.jpg" width="1440" height="480" loading="lazy"
+           alt="Three Blender views of a segmented sacrum with a grey patient-specific guide on its posterior surface">
+      <figcaption>Case&nbsp;2: guide on the segmented sacrum, three views.</figcaption>
+    </figure>
+    <div class="figs">
+      <figure>
+        <img src="../img/projects/chordoma-case3-guide-cad.jpg" width="1200" height="788" loading="lazy"
+             alt="Blender render, posterior view: orange lattice guide plates seated on both sides of the sacrum, joined in the midline">
+        <figcaption>Case&nbsp;3: guide on the segmented sacrum, posterior view.</figcaption>
+      </figure>
+      <figure>
+        <img src="../img/projects/chordoma-case3-guide-cad-top.jpg" width="1200" height="843" loading="lazy"
+             alt="Blender render from above and behind showing the raised edge of the orange guide">
+        <figcaption>Case&nbsp;3: view from above and behind.</figcaption>
+      </figure>
+    </div>
+    <figure class="narrow">
+      <img src="../img/projects/3d-sacrum-printed.jpg" width="1200" height="1200" loading="lazy"
+           alt="3D-printed sacrum model, top-down view">
+      <figcaption>Case&nbsp;3: printed sacrum model used for the pre-use fit check.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section aria-labelledby="or-h">
+  <div class="wrap">
+    <h2 id="or-h">Intraoperative application</h2>
+    <p>The sterilized guide was seated on the exposed posterior sacrum and the osteotomy was performed with the ultrasonic bone scalpel along the guide.</p>
+    <details class="graphic">
+      <summary>Show intraoperative photo <span class="muted">(graphic surgical content)</span></summary>
+      <figure>
+        <img src="../img/projects/chordoma-guide-intraop.jpg" width="900" height="1200" loading="lazy"
+             alt="Open surgical wound over the sacrum with retractors; a printed guide is seated on the posterior sacral surface">
+        <figcaption>A printed cutting guide seated on the posterior sacrum during resection.</figcaption>
+      </figure>
+    </details>
+  </div>
+</section>
+
+<section aria-labelledby="obs-h">
+  <div class="wrap">
+    <h2 id="obs-h">What was observed</h2>
+    <ul>
+      <li>Resection margins were negative on histology in both cases.</li>
+      <li>Both patients were followed for one year with control MRI.</li>
+    </ul>
+    <p>These are two clinical observations. They show that the guides could be used in this operation; they do not show that the design is accurate, robust or safe, and they cannot separate the contribution of the guide from that of the surgeon.</p>
+    <p class="note"><strong>Clinical success does not necessarily demonstrate engineering reliability.</strong></p>
+  </div>
+</section>
+
+<section aria-labelledby="lim-h">
+  <div class="wrap">
+    <h2 id="lim-h">Engineering limitations</h2>
+    <ul>
+      <li><strong>Mechanical reliability.</strong> The thin printed parts were not strong enough to be trusted under handling and instrument contact.</li>
+      <li><strong>Operator dependency.</strong> The result depended on how carefully the surgeon seated the guide and moved the instrument along it.</li>
+      <li><strong>No standardized mechanical testing.</strong> There was no infrastructure for load, fatigue or vibration tests of the guide.</li>
+      <li><strong>Limited metrology.</strong> The printed guide was checked by fit on the model, not measured against the design.</li>
+      <li><strong>Expertise.</strong> Material choice, wall thickness and the interaction with the ultrasonic instrument need engineers and materials scientists, not only surgeons.</li>
+    </ul>
+  </div>
+</section>
+
+<section aria-labelledby="next-h">
+  <div class="wrap">
+    <h2 id="next-h">Done and proposed</h2>
+    <div class="table-scroll">
+      <table class="stack">
+        <thead><tr><th scope="col">Question</th><th scope="col">Done</th><th scope="col">Proposed, not performed</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Question">Geometric accuracy</td><td data-label="Done">Fit check on the printed bone model</td><td data-label="Proposed, not performed">3D scan of the printed guide against the design; osteotomy plane on postoperative imaging against the planned line</td></tr>
+          <tr><td data-label="Question">Mechanical robustness</td><td data-label="Done">None</td><td data-label="Proposed, not performed">Bending and load tests of the guiding surface; exposure to ultrasonic instrument contact</td></tr>
+          <tr><td data-label="Question">Usability</td><td data-label="Done">Design change after the first operation</td><td data-label="Proposed, not performed">Structured evaluation with several surgeons: seating, handling, time</td></tr>
+          <tr><td data-label="Question">Sterilization effects</td><td data-label="Done">Sterrad chosen after heat sterilization deformed printed parts</td><td data-label="Proposed, not performed">Dimensional change after one and repeated Sterrad cycles</td></tr>
+          <tr><td data-label="Question">Reproducibility and operator dependency</td><td data-label="Done">None</td><td data-label="Proposed, not performed">Repeated osteotomies by different operators on phantoms or cadaver specimens</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="lessons-h">
+  <div class="wrap">
+    <h2 id="lessons-h">Lessons learned</h2>
+    <ul>
+      <li>Marking a line and guiding an instrument are different requirements; version 2 exists because version 1 only did the first.</li>
+      <li>Handling in the wound is a design input, not something to discover in the operating room.</li>
+      <li>A guide should be verified as a device, with measurements and acceptance criteria written down before use, not only by a successful operation.</li>
+    </ul>
+    <p class="note">Images are de-identified: design renders from preoperative imaging and one intraoperative photo without patient identifiers or staff faces.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="../research.html">Research &amp; clinical engineering</a> · <a href="patient-specific-3d-printing.html">3D printing series</a> · <a href="../index.html">← Back to Vladimir Mineev</a></p>
+  </div>
+</footer>
+</body>
+</html>

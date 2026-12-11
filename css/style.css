@@ -276,3 +276,22 @@ footer .copy { text-align: center; font-size: 0.75rem; color: var(--faint); marg
 .box.soon .rows { margin-bottom: 0.6rem; }
 .box.soon .rows li:last-child { border-bottom: 0; }
 figure.narrow { max-width: 24rem; }
+
+/* graphic content behind an explicit action */
+details.graphic { margin: 1rem 0 1.4rem; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); }
+details.graphic > summary { cursor: pointer; padding: 0.8rem 1rem; font-weight: 600; font-size: 0.92rem; }
+details.graphic > figure { margin: 0; padding: 0 1rem 1rem; max-width: 26rem; }
+
+/* collapsible archive */
+details.archive > summary { cursor: pointer; font-weight: 600; margin: 0 0 0.8rem; }
+.rows li li { display: list-item; padding: 0.15rem 0; border: 0; font-size: inherit; }
+.rows li ul { margin: 0.4rem 0 0; padding-left: 1.1em; }
+
+/* tables that stack into cards on narrow screens */
+@media (max-width: 40rem) {
+  table.stack thead { display: none; }
+  table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; }
+  table.stack tr { padding: 0.6rem 0; border-bottom: 1px solid var(--border); }
+  table.stack td { border: 0; padding: 0.25rem 0; }
+  table.stack td[data-label]:not([data-label=""])::before { content: attr(data-label); display: block; color: var(--faint); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+}
