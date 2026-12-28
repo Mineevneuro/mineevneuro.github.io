@@ -130,11 +130,14 @@
       </li>
       <li>
         <article class="card">
+          <img src="img/projects/pedicleaxis-l5-screws.jpg" width="1088" height="680" loading="lazy"
+               alt="3D model of an L5 vertebra with two pedicle screws from the same entry point: the planned one in orange and the suggested one in green">
           <div class="body">
             <span class="tag">Software · in development</span>
             <h3><a href="https://github.com/Mineevneuro/PedicleAxis">PedicleAxis</a></h3>
-            <p>Semi-automated, CT-based planner for lumbar pedicle screw trajectories, working on segmentation masks: the surgeon sets the trajectory, the tool reports linear deviation and how it grows with angular error at the entry point. My CS50x final project; research use only.</p>
-            <p class="metric"><b>Python</b>Qt · VTK · NumPy · SimpleITK · open on GitHub</p>
+            <p>Checks how much angular error a lumbar pedicle screw plan can tolerate before the screw may leave the bone. If the margin is too small, it looks for a better direction from the same entry point, within a convergence limit set by the surgeon. Tested on synthetic shapes and one vertebra. My CS50x final project; research use only.</p>
+            <p>Orange: planned screw. Green: suggested direction. CT data: <a href="https://github.com/anjany/verse" style="position: relative; z-index: 1">VerSe'19</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" style="position: relative; z-index: 1">CC BY-SA 4.0</a>.</p>
+            <p class="metric"><b>Python</b>VTK · NumPy · SciPy · SimpleITK · code on GitHub</p>
           </div>
         </article>
       </li>
@@ -155,7 +158,7 @@
     <div class="box soon">
       <p class="label">Next projects</p>
       <ol class="rows">
-        <li><span class="y">ML</span><span><a href="projects/pedicle-screw-planning.html">Automated lumbar pedicle screw planning</a>: vertebra segmentation to a screw trajectory per level, public CT (VerSe'19)</span><span class="label">next</span></li>
+        <li><span class="y">ML</span><span><a href="projects/pedicle-screw-planning.html">Automated lumbar pedicle screw planning</a>: the step after PedicleAxis, where the program finds the entry point and the trajectory itself</span><span class="label">next</span></li>
         <li><span class="y">ML</span><span><a href="projects/nerve-ultrasound.html">Nerve ultrasound segmentation with landmarks</a>: brachial plexus, artery, first rib, pleura (Regional-US)</span><span class="label">next</span></li>
       </ol>
     </div>
